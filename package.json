@@ -1,12 +1,17 @@
 {
   "name": "figma-api-proxy",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "A production-ready ESM TypeScript CLI tool to proxy Figma API requests",
   "type": "module",
   "main": "dist/src/server.js",
   "bin": {
-    "figma-api-proxy": "dist/bin/cli.js"
+    "figma-api-proxy": "./dist/bin/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=20.0.0"
   },
@@ -14,7 +19,12 @@
     "build": "tsc",
     "start": "node dist/bin/cli.js",
     "dev": "tsx bin/cli.ts",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run lint"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "commander": "^14.0.3",
